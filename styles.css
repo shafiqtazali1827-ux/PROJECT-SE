@@ -1,0 +1,61 @@
+:root{color-scheme:light;--bg:#eef4f4;--surface:#fff;--ink:#102a33;--muted:#4b646c;--line:#c5d6d8;--accent:#00707a;--on:#fff;--source:#b45f00;--target:#a3246f;--body:#d8e6e7;--organ:#9db5b9}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1d24;--surface:#132a33;--ink:#e7f3f3;--muted:#a3bdc2;--line:#2c4a54;--accent:#4fd1d9;--on:#062126;--source:#ffb454;--target:#ff7ec2;--body:#1d3a44;--organ:#4a6b75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.6rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font:700 1.2rem Georgia,serif;color:var(--ink);text-decoration:none}
+nav,#tools,.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+#tools{margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;padding:.3rem .5rem;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--accent)}
+button,select,input,.btn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem}
+button,.btn{cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--source);outline-offset:2px}
+main,footer{max-width:70rem;margin:auto;padding:1.25rem 1rem}
+h1{font:700 clamp(1.8rem,5vw,3rem)/1.15 Georgia,serif;margin:.5rem 0}
+h2,h3{margin:.3rem 0}
+footer,.muted{color:var(--muted);font-size:.9rem}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}
+input[type=range]{width:100%;padding:0;accent-color:var(--accent)}
+svg{display:block;width:100%;max-height:70vh}
+.skin{fill:var(--body)}
+.organ{fill:var(--organ)}
+.organ.src{fill:var(--source);stroke:var(--ink);stroke-width:2}
+.organ.tgt{fill:var(--target);stroke:var(--ink);stroke-width:2;stroke-dasharray:4 2}
+.hide{display:none}
+.bones{fill:none;stroke:#bfe9ff;stroke-width:3;opacity:.45}
+.flow{fill:none;stroke:var(--ink);stroke-dasharray:3 7;animation:flow var(--speed) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.xray{background:#04131c;border-radius:8px}
+.xray .skin{fill:#12364a}
+.xray .flow{stroke:#fff}
+.key b:first-child{color:var(--source)}.key b{color:var(--target);margin-right:1rem}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.6rem}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(26rem,94vw)}
+dialog::backdrop{background:#0008}
+dialog label{display:block;margin:.6rem 0}
+dialog input,dialog select{display:block;width:100%}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0}
+.log{height:45dvh;overflow:auto;margin:.6rem 0}
+.log p{white-space:pre-wrap;padding:.5rem;border:1px solid var(--line);border-radius:8px}
+.log .me{border-color:var(--accent);margin-left:2rem}
+@media(max-width:720px){.sim{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.meter{display:block}meter{display:block;width:100%;height:1.1rem}
+.chip{display:inline-block;border:1px solid var(--source);border-radius:99px;padding:.1rem .6rem;margin:.15rem}
+.dot{animation:run 4s linear infinite}
+@keyframes run{from{transform:translateX(-10px)}to{transform:translateX(270px)}}
+.drop{animation:fall 1.4s ease-in infinite}
+@keyframes fall{to{transform:translateY(40px);opacity:0}}
+.shake{animation:shake .15s linear infinite alternate}
+@keyframes shake{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.dot,.drop,.shake{animation:none}.dot{transform:translateX(130px)}}
+.login{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2rem;align-items:center;min-height:70vh}
+.login label{display:block;margin:.8rem 0}.login input,.login select,.login button.primary,.login [data-act=guest]{display:block;width:100%}
+.options{display:grid;gap:.5rem;margin-bottom:.8rem}.options button{text-align:left}button:disabled{cursor:default}
